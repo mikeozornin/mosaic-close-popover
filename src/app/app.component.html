@@ -1,0 +1,82 @@
+<main class="page">
+  <section class="demo-card">
+    <h1 class="title">Mosaic v15 popover without outside close</h1>
+
+    <p class="lead">
+      This example keeps the popover open on outside clicks by using
+      <code>mcTrigger=&quot;manual&quot;</code> together with
+      <code>[(mcPopoverVisible)]</code>.
+    </p>
+
+    <div class="toolbar">
+      <button
+        mc-button
+        color="primary"
+        mcPopover
+        [mcTrigger]="'manual'"
+        [mcPopoverContent]="formPopover"
+        [(mcPopoverVisible)]="isPopoverOpen"
+        (click)="openPopover()">
+        Open form
+      </button>
+    </div>
+
+    <section class="state-block" aria-label="Saved values">
+      <div class="state-row">
+        <span class="state-label">Name:</span>
+        <span class="state-value">{{ lastSavedValue.name || '—' }}</span>
+      </div>
+
+      <div class="state-row">
+        <span class="state-label">Comment:</span>
+        <span class="state-value">{{ lastSavedValue.comment || '—' }}</span>
+      </div>
+    </section>
+
+    <p class="hint">
+      Open the form and click anywhere outside the popover. It stays open until
+      you press Cancel or Save.
+    </p>
+  </section>
+
+  <ng-template #formPopover>
+    <section class="popover-panel" aria-label="Edit form">
+      <h2 class="popover-title">Edit profile</h2>
+
+      <mc-form-field class="field">
+        <input
+          mcInput
+          [(ngModel)]="draftValue.name"
+          name="name"
+          placeholder="Name" />
+      </mc-form-field>
+
+      <mc-form-field class="field">
+        <input
+          mcInput
+          [(ngModel)]="draftValue.comment"
+          name="comment"
+          placeholder="Comment" />
+      </mc-form-field>
+
+      <div class="actions">
+        <button
+          mc-button
+          type="button"
+          title="Cancel"
+          (click)="cancelEdit()">
+          Cancel
+        </button>
+
+        <button
+          mc-button
+          color="primary"
+          type="button"
+          title="Save"
+          (click)="saveEdit()">
+          Save
+        </button>
+      </div>
+    </section>
+  </ng-template>
+</main>
